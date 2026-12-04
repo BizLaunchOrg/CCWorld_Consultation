@@ -91,7 +91,7 @@ export function ContactPage() {
       {/* Hero */}
       <div className="px-6 md:px-20 py-16 md:py-24 max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row items-center gap-12">
-          <div className="flex flex-col gap-6 md:w-1/2">
+          <div className="flex flex-col gap-6 md:w-1/2 text-center lg:text-left items-center lg:items-start">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider w-fit">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
@@ -99,22 +99,22 @@ export function ContactPage() {
               </span>
               Professional Consultation
             </div>
-            <h1 className="text-slate-900 dark:text-slate-100 text-4xl md:text-6xl font-black leading-[1.1] tracking-tight">
+            <h1 className="text-slate-900 dark:text-slate-100 text-4xl md:text-6xl font-black leading-[1.1] tracking-tight mx-auto lg:mx-0 max-w-3xl">
               Speak with our team about consultation, <span className="text-primary">licensing support</span>, or training.
             </h1>
-            <p className="text-slate-600 dark:text-slate-400 text-lg md:text-xl font-normal max-w-xl">
+            <p className="text-slate-600 dark:text-slate-400 text-lg md:text-xl font-normal max-w-xl mx-auto lg:mx-0">
               Partner with industry experts to navigate complex regulatory landscapes with confidence and precision.
             </p>
-            <div className="flex items-center gap-4 pt-4">
+            <div className="flex flex-row flex-nowrap justify-center lg:justify-start gap-2.5 sm:gap-4 w-full max-w-md mx-auto lg:mx-0 lg:max-w-none pt-4">
               <Link
                 to="/services"
-                className="flex min-w-[160px] cursor-pointer items-center justify-center rounded-lg h-12 px-6 bg-primary text-white text-base font-bold shadow-xl shadow-primary/30"
+                className="flex-1 lg:flex-none text-center cursor-pointer items-center justify-center rounded-xl py-3.5 sm:py-4 px-3 sm:px-6 bg-primary text-white text-xs sm:text-base font-bold shadow-xl shadow-primary/30"
               >
                 View Services
               </Link>
               <Link
                 to="/about"
-                className="flex min-w-[160px] cursor-pointer items-center justify-center rounded-lg h-12 px-6 border-2 border-slate-200 dark:border-slate-600 text-slate-900 dark:text-white text-base font-bold hover:bg-slate-50 dark:hover:bg-slate-700"
+                className="flex-1 lg:flex-none text-center cursor-pointer items-center justify-center rounded-xl py-3.5 sm:py-4 px-3 sm:px-6 border-2 border-slate-200 dark:border-slate-600 text-slate-900 dark:text-white text-xs sm:text-base font-bold hover:bg-slate-50 dark:hover:bg-slate-700"
               >
                 Our Approach
               </Link>

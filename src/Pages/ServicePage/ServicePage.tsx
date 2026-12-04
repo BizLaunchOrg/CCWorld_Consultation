@@ -98,7 +98,7 @@ export default function ServicePage() {
       {/* Hero - new design */}
       <section className="px-6 md:px-20 py-16 md:py-24 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-6 text-center lg:text-left flex flex-col items-center lg:items-start">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider w-fit">
               <span className="relative flex h-2 w-2">
                 <span className={!prefersReduced ? 'animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75' : ''} />
@@ -106,26 +106,26 @@ export default function ServicePage() {
               </span>
               Compliance Consulting Services
             </div>
-            <h1 className="text-slate-900 dark:text-slate-100 text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.05] tracking-tight">
+            <h1 className="text-slate-900 dark:text-slate-100 text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.05] tracking-tight mx-auto lg:mx-0 max-w-3xl">
               Services built for{' '}
               <span className="text-primary">setting up a compliance department for start-ups</span>
             </h1>
-            <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+            <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
               Choose a service and we'll build the governance, people, processes, tooling, and reporting you need to become compliance-ready — without killing velocity.
             </p>
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-row flex-nowrap justify-center lg:justify-start gap-2.5 sm:gap-4 w-full max-w-md mx-auto lg:mx-0 lg:max-w-none">
               <Link
                 to="/consulting"
-                className="rounded-lg bg-primary px-8 py-4 text-base font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all flex items-center gap-2"
+                className="flex-1 lg:flex-none text-center rounded-xl bg-primary px-3 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-base font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all inline-flex items-center justify-center gap-2"
               >
-                Request a Consultation <span className="material-symbols-outlined text-lg">arrow_forward</span>
+                Request Consultation <span className="material-symbols-outlined text-lg hidden sm:inline">arrow_forward</span>
               </Link>
               <button
                 type="button"
                 onClick={() => openChat()}
-                className="rounded-lg border-2 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white px-8 py-4 text-base font-bold hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all flex items-center gap-2"
+                className="flex-1 lg:flex-none text-center rounded-xl border-2 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white px-3 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-base font-bold hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all inline-flex items-center justify-center gap-2"
               >
-                Live Chat <span className="material-symbols-outlined text-lg">chat</span>
+                Live Chat <span className="material-symbols-outlined text-lg hidden sm:inline">chat</span>
               </button>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">

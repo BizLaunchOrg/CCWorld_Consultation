@@ -47,33 +47,33 @@ export function AboutPage() {
       {/* Hero */}
       <section className="max-w-7xl mx-auto px-6 md:px-20 py-16 md:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="flex flex-col gap-6">
-            <div className="flex items-center gap-3">
+          <div className="flex flex-col gap-6 text-center lg:text-left items-center lg:items-start">
+            <div className="flex items-center justify-center lg:justify-start gap-3">
               <img src="/logo.png" alt="CCworld Consulting" className="site-logo h-12 w-12 object-contain shrink-0" />
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider w-fit">
                 <span className="material-symbols-outlined text-sm">verified</span>
                 Compliance Excellence
               </div>
             </div>
-            <h1 className="text-4xl md:text-6xl font-black leading-tight tracking-tight text-slate-900 dark:text-white">
+            <h1 className="text-4xl md:text-6xl font-black leading-tight tracking-tight text-slate-900 dark:text-white mx-auto lg:mx-0 max-w-3xl">
               The Gold Standard in Financial Compliance
             </h1>
-            <p className="text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
+            <p className="text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl mx-auto lg:mx-0">
               Delivering effective compliance, risk management, and regulatory solutions that enable organizations to operate securely, mitigate risks, and maintain full regulatory compliance.
             </p>
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-row flex-nowrap justify-center lg:justify-start gap-2.5 sm:gap-4 w-full max-w-md mx-auto lg:mx-0 lg:max-w-none">
               <Link
                 to="/consulting"
-                className="bg-primary text-white px-8 py-4 rounded-xl font-bold flex items-center gap-2 group"
+                className="flex-1 lg:flex-none text-center bg-primary text-white px-3 sm:px-8 py-3.5 sm:py-4 rounded-xl font-bold text-xs sm:text-base inline-flex items-center justify-center gap-2 group"
               >
                 Request Consultation
-                <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">
+                <span className="material-symbols-outlined text-lg hidden sm:inline group-hover:translate-x-1 transition-transform">
                   arrow_forward
                 </span>
               </Link>
               <Link
                 to="/services"
-                className="border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white px-8 py-4 rounded-xl font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                className="flex-1 lg:flex-none text-center border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white px-3 sm:px-8 py-3.5 sm:py-4 rounded-xl font-bold text-xs sm:text-base hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
               >
                 Our Services
               </Link>

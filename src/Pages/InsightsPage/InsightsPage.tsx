@@ -68,7 +68,7 @@ export function InsightsPage() {
     <main className="flex-1">
       {/* Hero - new design */}
       <section className="px-6 md:px-20 py-16 md:py-24 max-w-7xl mx-auto">
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-6 text-center lg:text-left items-center lg:items-start">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider w-fit">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
@@ -76,10 +76,10 @@ export function InsightsPage() {
             </span>
             Insights & Intelligence
           </div>
-          <h1 className="text-slate-900 dark:text-slate-100 text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.05] tracking-tight">
+          <h1 className="text-slate-900 dark:text-slate-100 text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.05] tracking-tight mx-auto lg:mx-0 max-w-3xl">
             Insights & <span className="text-primary">strategic intelligence</span>
           </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+          <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
             Expert analysis on the shifting landscape of African financial regulation, AML/CFT frameworks, and governance excellence.
           </p>
         </div>

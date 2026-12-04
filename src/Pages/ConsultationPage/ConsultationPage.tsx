@@ -251,7 +251,7 @@ export function ConsultatingPage() {
     <main className="flex-1 w-full">
       {/* Hero - new design */}
       <section className="px-6 md:px-20 py-12 md:py-16 max-w-7xl mx-auto border-b border-slate-200 dark:border-slate-800">
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 text-center lg:text-left items-center lg:items-start">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider w-fit">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
@@ -259,10 +259,10 @@ export function ConsultatingPage() {
             </span>
             Book a consultation
           </div>
-          <h1 className="text-slate-900 dark:text-slate-100 text-4xl md:text-5xl font-black leading-tight tracking-tight">
+          <h1 className="text-slate-900 dark:text-slate-100 text-4xl md:text-5xl font-black leading-tight tracking-tight mx-auto lg:mx-0 max-w-3xl">
             Book your compliance <span className="text-primary">consultation</span>
           </h1>
-          <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl">
+          <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0">
             Tailored compliance guidance for Banks and Fintechs in Nigeria. Choose your engagement type, pick a slot, and we'll get back to you.
           </p>
         </div>
