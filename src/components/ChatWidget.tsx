@@ -9,6 +9,7 @@ import {
   markRead,
 } from '../lib/chatApi';
 import type { Message } from '../types/chat';
+import { SITE_COMPANY_NAME } from '../lib/siteConfig';
 
 const WHATSAPP_URL = 'https://wa.me/2348035244102';
 
@@ -45,6 +46,14 @@ function renderMessageBody(body: string) {
   );
 }
 
+function WhatsAppIcon({ className }: { className?: string }) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.272-.099-.47-.149-.67.15-.197.297-.767.967-.94 1.165-.173.198-.347.223-.644.075-.297-.149-1.255-.462-2.39-1.475-.883-.786-1.48-1.757-1.653-2.054-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.298.297-.497.099-.198.05-.372-.025-.521-.075-.149-.67-1.612-.916-2.203-.242-.579-.487-.5-.67-.51-.173-.008-.372-.01-.571-.01-.198 0-.52.075-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.148.198 2.095 3.2 5.075 4.487.709.306 1.26.489 1.691.626.71.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.312h-.005a9.87 9.87 0 01-5.031-1.378l-.361-.214-2.995.787.8-2.92-.235-.374A9.958 9.958 0 012.5 11.998c0-5.523 4.477-10 10-10 2.663 0 5.159 1.039 7.032 2.933a9.885 9.885 0 012.937 7.042c-.002 5.522-4.48 10-10.002 10m8.413-18.018A11.815 11.815 0 001.5 11.998C1.5 18.299 6.7 23.5 13 23.5c3.148 0 6.093-1.229 8.306-3.453A11.72 11.72 0 0023.5 11.999a11.8 11.8 0 00-3.615-8.206z" />
+    </svg>
+  );
+}
+
 export function ChatWidget() {
   const { user } = useAuth();
   const { isOpen, unreadCount, openChat, closeChat, addUnread, clearUnread, consumePendingMessage } = useChat();
@@ -73,7 +82,6 @@ export function ChatWidget() {
         setMessages(list.length ? list : [DEFAULT_GREETING]);
         markRead(conv.id).catch(() => {});
 
-        // If there is a pending message, pre-fill the input instead of auto-sending
         const pending = consumePendingMessage();
         if (pending) {
           setInput(pending);
@@ -142,68 +150,98 @@ export function ChatWidget() {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => (isOpen ? closeChat() : openChat())}
-        className="fixed bottom-8 right-8 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-2xl hover:scale-110 transition-transform"
-        aria-label={isOpen ? 'Close chat' : 'Open chat'}
-      >
-        <span className="material-symbols-outlined text-2xl">forum</span>
-        {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-white text-primary text-xs font-bold shadow-lg">
-            {unreadCount > 99 ? '99+' : unreadCount}
-          </span>
-        )}
-      </button>
-
-      <a
-        href={WHATSAPP_URL}
-        target="_blank"
-        rel="noreferrer"
-        className="fixed bottom-20 right-8 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-2xl hover:scale-110 transition-transform"
-        aria-label="Open WhatsApp"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          className="h-7 w-7"
-          aria-hidden="true"
+      {/* Floating action stack */}
+      <div className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex flex-col-reverse items-end gap-3">
+        <button
+          type="button"
+          onClick={() => (isOpen ? closeChat() : openChat())}
+          className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/30 ring-4 ring-white/80 dark:ring-slate-900/80 hover:bg-primary/90 hover:scale-105 active:scale-95 transition-all"
+          aria-label={isOpen ? 'Close chat' : 'Open live chat'}
         >
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.272-.099-.47-.149-.67.15-.197.297-.767.967-.94 1.165-.173.198-.347.223-.644.075-.297-.149-1.255-.462-2.39-1.475-.883-.786-1.48-1.757-1.653-2.054-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.298.297-.497.099-.198.05-.372-.025-.521-.075-.149-.67-1.612-.916-2.203-.242-.579-.487-.5-.67-.51-.173-.008-.372-.01-.571-.01-.198 0-.52.075-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.148.198 2.095 3.2 5.075 4.487.709.306 1.26.489 1.691.626.71.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.312h-.005a9.87 9.87 0 01-5.031-1.378l-.361-.214-2.995.787.8-2.92-.235-.374A9.958 9.958 0 012.5 11.998c0-5.523 4.477-10 10-10 2.663 0 5.159 1.039 7.032 2.933a9.885 9.885 0 012.937 7.042c-.002 5.522-4.48 10-10.002 10m8.413-18.018A11.815 11.815 0 001.5 11.998C1.5 18.299 6.7 23.5 13 23.5c3.148 0 6.093-1.229 8.306-3.453A11.72 11.72 0 0023.5 11.999a11.8 11.8 0 00-3.615-8.206z" />
-        </svg>
-      </a>
+          <span className="material-symbols-outlined text-[26px] leading-none">
+            {isOpen ? 'close' : 'chat'}
+          </span>
+          {unreadCount > 0 && !isOpen && (
+            <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-charcoal text-white text-[10px] font-bold shadow-md ring-2 ring-white dark:ring-slate-900">
+              {unreadCount > 99 ? '99+' : unreadCount}
+            </span>
+          )}
+          {!isOpen && (
+            <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-lg bg-charcoal text-white text-xs font-semibold px-2.5 py-1.5 opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shadow-md hidden sm:block">
+              Live chat
+            </span>
+          )}
+        </button>
+
+        {!isOpen && (
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-[#25D366]/25 ring-4 ring-white/80 dark:ring-slate-900/80 hover:bg-[#20bd5a] hover:scale-105 active:scale-95 transition-all"
+            aria-label="Chat on WhatsApp"
+          >
+            <WhatsAppIcon className="h-[22px] w-[22px]" />
+            <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-lg bg-charcoal text-white text-xs font-semibold px-2.5 py-1.5 opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shadow-md hidden sm:block">
+              WhatsApp
+            </span>
+          </a>
+        )}
+      </div>
+
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-end p-4 pb-24 sm:p-6 sm:pb-28 pointer-events-none"
+          className="fixed inset-0 z-50 flex items-end justify-end p-3 sm:p-6 sm:pb-6 pointer-events-none"
           aria-hidden
         >
           <div
-            className="pointer-events-auto w-full max-w-md h-[min(70vh,520px)] rounded-2xl border border-charcoal/10 dark:border-slate-600 bg-white/90 dark:bg-slate-800/95 backdrop-blur-xl shadow-2xl flex flex-col overflow-hidden"
+            className="pointer-events-auto w-full max-w-[380px] h-[min(72vh,560px)] mb-16 sm:mb-20 rounded-2xl border border-charcoal/10 dark:border-slate-600 bg-white dark:bg-slate-900 shadow-2xl flex flex-col overflow-hidden animate-[fadeIn_0.2s_ease-out]"
             role="dialog"
             aria-label="Live Chat"
           >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-charcoal/10 dark:border-slate-600 bg-charcoal/5 dark:bg-slate-700/50">
-              <div className="flex items-center gap-2">
-                <span className="text-charcoal dark:text-white font-bold">Live Chat</span>
-                <span className="flex items-center gap-1.5 text-xs text-primary">
-                  <span className="size-2 rounded-full bg-primary" />
-                  {status}
-                </span>
+            <div className="flex items-center justify-between gap-3 px-4 py-3.5 bg-primary text-white shrink-0">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="relative shrink-0">
+                  <img
+                    src="/logo.png"
+                    alt=""
+                    className="h-10 w-10 rounded-full object-contain bg-white p-1"
+                  />
+                  <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-[#25D366] ring-2 ring-primary" aria-hidden />
+                </div>
+                <div className="min-w-0">
+                  <p className="font-bold text-sm truncate">{SITE_COMPANY_NAME}</p>
+                  <p className="text-[11px] text-white/80 flex items-center gap-1.5">
+                    <span className="size-1.5 rounded-full bg-[#25D366]" />
+                    {status} · typically replies soon
+                  </p>
+                </div>
               </div>
-              <button
-                type="button"
-                onClick={closeChat}
-                className="p-2 rounded-lg text-charcoal/60 dark:text-slate-400 hover:text-charcoal dark:hover:text-white hover:bg-charcoal/5 dark:hover:bg-slate-600 transition-colors"
-                aria-label="Close"
-              >
-                <span className="material-symbols-outlined">close</span>
-              </button>
+              <div className="flex items-center gap-1 shrink-0">
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="p-2 rounded-lg text-white/90 hover:bg-white/15 transition-colors"
+                  aria-label="Open WhatsApp"
+                  title="WhatsApp"
+                >
+                  <WhatsAppIcon className="h-5 w-5" />
+                </a>
+                <button
+                  type="button"
+                  onClick={closeChat}
+                  className="p-2 rounded-lg text-white/90 hover:bg-white/15 transition-colors"
+                  aria-label="Close"
+                >
+                  <span className="material-symbols-outlined text-[22px]">close</span>
+                </button>
+              </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 space-y-3 min-h-0">
+            <div className="flex-1 overflow-y-auto p-4 space-y-3 min-h-0 bg-slate-50 dark:bg-slate-950/40">
               {loading ? (
-                <p className="text-charcoal/60 dark:text-slate-400 text-sm">Loading…</p>
+                <p className="text-charcoal/60 dark:text-slate-400 text-sm text-center py-8">Loading…</p>
               ) : (
                 <>
                   {messages.map((msg) => (
@@ -212,14 +250,16 @@ export function ChatWidget() {
                       className={`flex ${msg.sender_role === 'user' ? 'justify-end' : 'justify-start'}`}
                     >
                       <div
-                        className={`max-w-[85%] rounded-2xl px-4 py-2.5 ${
+                        className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 shadow-sm ${
                           msg.sender_role === 'user'
                             ? 'bg-primary text-white rounded-br-md'
-                            : 'bg-charcoal/10 dark:bg-slate-700 text-charcoal dark:text-slate-200 border border-charcoal/5 dark:border-slate-600 rounded-bl-md'
+                            : 'bg-white dark:bg-slate-800 text-charcoal dark:text-slate-200 border border-charcoal/5 dark:border-slate-700 rounded-bl-md'
                         }`}
                       >
-                        <p className="text-sm whitespace-pre-wrap">{renderMessageBody(msg.body)}</p>
-                        <p className="text-[10px] mt-1 opacity-80">{formatTime(msg.created_at)}</p>
+                        <p className="text-sm whitespace-pre-wrap leading-relaxed">{renderMessageBody(msg.body)}</p>
+                        <p className={`text-[10px] mt-1 ${msg.sender_role === 'user' ? 'text-white/70' : 'text-charcoal/45 dark:text-slate-500'}`}>
+                          {formatTime(msg.created_at)}
+                        </p>
                       </div>
                     </div>
                   ))}
@@ -228,7 +268,7 @@ export function ChatWidget() {
               )}
             </div>
 
-            <div className="p-3 border-t border-charcoal/10 dark:border-slate-600 flex gap-2">
+            <div className="p-3 border-t border-charcoal/10 dark:border-slate-700 bg-white dark:bg-slate-900 flex gap-2 shrink-0">
               <input
                 ref={inputRef}
                 type="text"
@@ -236,13 +276,13 @@ export function ChatWidget() {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && sendMessage()}
                 placeholder="Type a message…"
-                className="flex-1 rounded-xl bg-charcoal/5 dark:bg-slate-700/50 border border-charcoal/10 dark:border-slate-600 px-4 py-3 text-charcoal dark:text-slate-200 placeholder:text-charcoal/50 dark:placeholder:text-slate-500 outline-none focus:border-primary text-sm"
+                className="flex-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-primary/40 px-4 py-3 text-charcoal dark:text-slate-200 placeholder:text-charcoal/40 dark:placeholder:text-slate-500 outline-none text-sm"
               />
               <button
                 type="button"
                 onClick={sendMessage}
                 disabled={!input.trim() || loading}
-                className="rounded-xl bg-primary text-white px-4 py-3 disabled:opacity-50 disabled:pointer-events-none hover:bg-primary/90 transition-colors"
+                className="rounded-xl bg-primary text-white size-12 shrink-0 flex items-center justify-center disabled:opacity-40 disabled:pointer-events-none hover:bg-primary/90 transition-colors"
                 aria-label="Send"
               >
                 <span className="material-symbols-outlined">send</span>

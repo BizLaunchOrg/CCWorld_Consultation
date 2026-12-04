@@ -36,11 +36,11 @@ export function HomePage() {
       )}
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden px-6 pt-6 pb-12 lg:pt-8 lg:pb-16">
+      <section className="relative px-6 pt-6 pb-16 lg:pt-8 lg:pb-20">
         <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col lg:flex-row items-center gap-16">
+          <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
             <div className="w-full lg:w-[60%]">
-              <h1 className="text-5xl font-black leading-[1.1] tracking-tight text-charcoal dark:text-white md:text-7xl">
+              <h1 className="text-4xl sm:text-5xl font-black leading-[1.1] tracking-tight text-charcoal dark:text-white md:text-7xl">
                 Build a stronger <span className="text-primary">compliance</span> function with clear structure.
               </h1>
               <p className="mt-8 max-w-xl text-lg text-charcoal/70 dark:text-slate-300 leading-relaxed">
@@ -62,11 +62,11 @@ export function HomePage() {
               </div>
             </div>
             <div className="w-full lg:w-[40%]">
-              <div className="relative rounded-2xl bg-white dark:bg-slate-800/80 p-4 shadow-2xl border border-charcoal/5 dark:border-slate-700">
+              <div className="relative rounded-2xl bg-white dark:bg-slate-800/80 p-4 shadow-2xl border border-charcoal/5 dark:border-slate-700 mb-6 sm:mb-0">
                 <img alt="Compliance Framework" className="rounded-lg w-full h-auto object-cover" src={COMPLIANCE_IMAGE} />
-                <div className="absolute -bottom-6 -left-6 rounded-lg bg-primary p-6 text-white shadow-xl">
-                  <p className="text-3xl font-bold">100%</p>
-                  <p className="text-xs uppercase tracking-widest opacity-80">Licensing Success</p>
+                <div className="absolute bottom-4 left-4 sm:-bottom-5 sm:-left-5 rounded-lg bg-primary px-5 py-4 text-white shadow-xl">
+                  <p className="text-2xl sm:text-3xl font-bold">100%</p>
+                  <p className="text-[10px] sm:text-xs uppercase tracking-widest opacity-80">Licensing Success</p>
                 </div>
               </div>
             </div>
@@ -98,9 +98,40 @@ export function HomePage() {
         </div>
       </div>
 
+      {/* Our Clients */}
+      <section className="px-6 py-20 bg-white dark:bg-slate-800/40 border-b border-charcoal/5 dark:border-slate-700">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex flex-col items-center text-center gap-3 mb-16">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary">Trusted by</p>
+            <h2 className="text-3xl font-bold text-charcoal dark:text-white md:text-4xl tracking-tight">Our Clients</h2>
+            <div className="h-1 w-16 bg-primary rounded-full" />
+          </div>
+          <div className="flex flex-col md:flex-row items-center justify-center gap-12 md:gap-0 max-w-4xl mx-auto">
+            <div className="flex-1 flex flex-col items-center gap-2 px-8">
+              <p className="text-2xl md:text-3xl font-black tracking-tight text-charcoal dark:text-white text-center">
+                Onepurze Payment
+              </p>
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary/80">
+                WALLEX Payment
+              </p>
+            </div>
+            <div className="hidden md:block w-px h-20 bg-charcoal/15 dark:bg-slate-600 shrink-0" aria-hidden />
+            <div className="md:hidden w-16 h-px bg-charcoal/15 dark:bg-slate-600" aria-hidden />
+            <div className="flex-1 flex flex-col items-center gap-2 px-8">
+              <p className="text-2xl md:text-3xl font-black tracking-tight text-charcoal dark:text-white text-center">
+                Lawpavilion
+              </p>
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary/80">
+                Business Solutions
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Regulatory Strategy / Risk / Audit - 3 columns */}
-      <section className="px-6 lg:px-20 py-24 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
+      <section className="px-6 py-24 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
           <div className="group transition-all duration-300 hover:translate-y-[-2px]">
             <div className="h-1 w-12 bg-primary mb-6 transition-all duration-300 group-hover:w-full rounded-full" />
             <h3 className="text-2xl font-bold text-charcoal dark:text-white mb-4">Regulatory Strategy</h3>
@@ -111,7 +142,7 @@ export function HomePage() {
           <div className="group transition-all duration-300 hover:translate-y-[-2px]">
             <div className="h-1 w-12 bg-primary mb-6 transition-all duration-300 group-hover:w-full rounded-full" />
             <h3 className="text-2xl font-bold text-charcoal dark:text-white mb-4">Risk Management</h3>
-            <p className="text-charcoal/60 dark:text-slate-400 leading-relaxed">
+            <p className="text-charcoal/60 dark:text-slate-300 leading-relaxed">
               Identify, quantify, and mitigate systemic vulnerabilities before they impact your license or reputation.
             </p>
           </div>
@@ -152,9 +183,9 @@ export function HomePage() {
             <h2 className="text-4xl font-bold tracking-tight mb-6">Compliance Department Framework</h2>
             <p className="text-lg text-white/60">Our proprietary model for building scalable, high-performance compliance units.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {frameworkPillars.map(({ title, desc }, i) => (
-              <div key={title} className={`p-8 border-l-2 bg-white/5 ${i === 0 ? 'border-primary' : 'border-white/20'}`}>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {frameworkPillars.map(({ title, desc }) => (
+              <div key={title} className="p-8 border-l-2 border-primary/60 bg-white/5">
                 <h4 className="text-xl font-bold mb-4">{title}</h4>
                 <p className="text-sm text-white/50">{desc}</p>
               </div>
@@ -217,6 +248,14 @@ export function HomePage() {
                   </li>
                 </ul>
               </div>
+              <div className="flex-shrink-0">
+                <Link
+                  to="/consulting"
+                  className="inline-block bg-white text-charcoal px-10 py-5 rounded-xl font-bold text-lg hover:bg-slate-100 transition-colors"
+                >
+                  Request a Check
+                </Link>
+              </div>
             </div>
             <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/5" />
             <div className="absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-white/5" />
@@ -231,7 +270,7 @@ export function HomePage() {
             <h2 className="text-4xl font-bold text-charcoal dark:text-white">Our Engagement Process</h2>
             <p className="mt-4 text-charcoal/60 dark:text-slate-400">A structured path to regulatory excellence.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8">
             <div className="flex flex-col items-center text-center">
               <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-white dark:bg-slate-800 text-primary shadow-lg border border-primary/20 dark:border-slate-600 font-bold text-xl">1</div>
               <h3 className="font-bold text-charcoal dark:text-white mb-2">Discovery</h3>

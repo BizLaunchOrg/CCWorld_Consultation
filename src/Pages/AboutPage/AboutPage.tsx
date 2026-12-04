@@ -42,11 +42,6 @@ const approachSteps = [
 
 
 export function AboutPage() {
-  const scrollToTeam = () => {
-    const el = document.getElementById('leadership');
-    el?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <main className="flex-1">
       {/* Hero */}
@@ -56,8 +51,8 @@ export function AboutPage() {
             <div className="flex items-center gap-3">
               <img src="/logo.png" alt="CCworld Consulting" className="site-logo h-12 w-12 object-contain shrink-0" />
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider w-fit">
-              <span className="material-symbols-outlined text-sm">verified</span>
-              Compliance Excellence
+                <span className="material-symbols-outlined text-sm">verified</span>
+                Compliance Excellence
               </div>
             </div>
             <h1 className="text-4xl md:text-6xl font-black leading-tight tracking-tight text-slate-900 dark:text-white">
@@ -66,20 +61,25 @@ export function AboutPage() {
             <p className="text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
               Delivering effective compliance, risk management, and regulatory solutions that enable organizations to operate securely, mitigate risks, and maintain full regulatory compliance.
             </p>
-            <div className="flex gap-4">
-              <button
-                type="button"
-                onClick={scrollToTeam}
+            <div className="flex flex-wrap gap-4">
+              <Link
+                to="/consulting"
                 className="bg-primary text-white px-8 py-4 rounded-xl font-bold flex items-center gap-2 group"
               >
-                Meet Our Team
+                Request Consultation
                 <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">
                   arrow_forward
                 </span>
-              </button>
+              </Link>
+              <Link
+                to="/services"
+                className="border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white px-8 py-4 rounded-xl font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+              >
+                Our Services
+              </Link>
             </div>
           </div>
-          <div className="relative">
+          <div className="relative pb-8 sm:pb-0">
             <div
               className="w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl shadow-primary/20 bg-slate-200 dark:bg-slate-800 bg-cover bg-center"
               style={{
@@ -88,7 +88,7 @@ export function AboutPage() {
               role="img"
               aria-label="Modern corporate boardroom with clean glass surfaces"
             />
-            <div className="absolute -bottom-6 -left-6 bg-white dark:bg-slate-900 p-6 rounded-xl shadow-xl border border-slate-100 dark:border-slate-800 max-w-xs">
+            <div className="absolute bottom-2 left-2 sm:-bottom-6 sm:-left-6 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-xl shadow-xl border border-slate-100 dark:border-slate-800 max-w-[240px] sm:max-w-xs">
               <p className="text-primary font-bold text-3xl italic">100%</p>
               <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
                 Successful compliance audit record for all long-term partners.

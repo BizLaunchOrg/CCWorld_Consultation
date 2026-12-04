@@ -107,7 +107,11 @@
   background-size: 60px 60px;
 }
 
-/* CC World Consulting logo - no filter so it displays as-is */
+/* CC World Consulting logo — white in dark mode for contrast */
 .site-logo {
   display: block;
+}
+
+.dark .site-logo {
+  filter: brightness(0) invert(1);
 }

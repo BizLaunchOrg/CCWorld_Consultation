@@ -2,20 +2,20 @@ import { Link } from 'react-router-dom';
 import { SITE_COMPANY_NAME, SITE_EMAIL } from '../lib/siteConfig';
 
 const offersList = [
-  'Building of the Compliance department for start-ups fintech',
-  'AML CFT CPF tools for proper monitoring and reporting',
-  'Background check and verification of employees',
-  'Training AML CFT CPF inline with CBN mandatory instructions',
-  'Building of policies and procedures',
-  'Licence advisors',
-  'Filling of returns and company registration',
+  'Building compliance departments for fintech startups',
+  'AML/CFT/CPF tools for monitoring and reporting',
+  'Background checks and employee verification',
+  'AML/CFT/CPF training aligned with CBN requirements',
+  'Policies and procedures development',
+  'Licensing advisory',
+  'Returns filing and company registration',
 ] as const;
 
 const resourcesLinks = [
   { to: '/training', label: 'Compliance Training' },
   { to: '/insights', label: 'Industry Reports' },
-  { to: '#', label: 'Webinars' },
   { to: '/insights', label: 'Blog' },
+  { to: '/contact', label: 'Contact' },
 ] as const;
 
 export function Footer() {
@@ -25,20 +25,23 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
           <div className="col-span-1 md:col-span-1">
             <div className="flex items-center gap-4 mb-6">
-              <img src="/logo.png" alt={SITE_COMPANY_NAME} className="site-logo h-20 w-20 md:h-24 md:w-24 object-contain shrink-0" />
+              <img src="/logo.png" alt={SITE_COMPANY_NAME} className="site-logo h-14 w-14 md:h-16 md:w-16 object-contain shrink-0" />
             </div>
             <p className="text-sm text-charcoal/60 dark:text-slate-400 leading-relaxed mb-6">
               Strategic compliance and regulatory consulting for the modern financial landscape.
             </p>
             <div className="flex gap-4">
-              <a href="#" className="text-charcoal/40 dark:text-slate-400 hover:text-primary transition-colors" aria-label="Share">
-                <span className="material-symbols-outlined">share</span>
-              </a>
               <a href={`mailto:${SITE_EMAIL}`} className="text-charcoal/40 dark:text-slate-400 hover:text-primary transition-colors" aria-label="Email">
                 <span className="material-symbols-outlined">mail</span>
               </a>
-              <a href="#" className="text-charcoal/40 dark:text-slate-400 hover:text-primary transition-colors" aria-label="Language">
-                <span className="material-symbols-outlined">language</span>
+              <a
+                href="https://wa.me/2348035244102"
+                target="_blank"
+                rel="noreferrer"
+                className="text-charcoal/40 dark:text-slate-400 hover:text-primary transition-colors"
+                aria-label="WhatsApp"
+              >
+                <span className="material-symbols-outlined">chat</span>
               </a>
             </div>
           </div>
@@ -67,13 +70,13 @@ export function Footer() {
           </div>
         </div>
         <div className="border-t border-charcoal/5 dark:border-slate-700 pt-8 text-xs text-charcoal/40 dark:text-slate-500 flex flex-col md:flex-row justify-between gap-4">
-          <p>©️ Copyright 2026 | CCworldconsulting | All Rights Reserved |</p>
+          <p>© 2026 {SITE_COMPANY_NAME}. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link to="#" className="hover:text-charcoal dark:hover:text-slate-200 transition-colors">
-              Privacy Policy
+            <Link to="/contact" className="hover:text-charcoal dark:hover:text-slate-200 transition-colors">
+              Contact
             </Link>
-            <Link to="#" className="hover:text-charcoal dark:hover:text-slate-200 transition-colors">
-              Terms of Service
+            <Link to="/about" className="hover:text-charcoal dark:hover:text-slate-200 transition-colors">
+              About
             </Link>
           </div>
         </div>
