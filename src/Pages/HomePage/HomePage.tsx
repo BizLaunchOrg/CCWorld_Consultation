@@ -75,16 +75,16 @@ export function HomePage() {
               <p className="mt-6 sm:mt-8 max-w-xl mx-auto lg:mx-0 text-base sm:text-lg text-charcoal/70 dark:text-slate-300 leading-relaxed">
                 Strategic regulatory consulting for high-growth financial institutions and fintechs. We move beyond manual checks to integrated governance frameworks.
               </p>
-              <div className="mt-8 sm:mt-10 flex flex-wrap justify-center lg:justify-start gap-3 sm:gap-4">
+              <div className="mt-8 sm:mt-10 flex flex-row flex-nowrap justify-center lg:justify-start gap-2.5 sm:gap-4 w-full max-w-md mx-auto lg:mx-0 lg:max-w-none">
                 <Link
                   to="/consulting"
-                  className="rounded-xl bg-primary px-7 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-bold text-white shadow-lg shadow-primary/25 hover:bg-primary/90 hover:-translate-y-0.5 transition-all"
+                  className="flex-1 lg:flex-none text-center rounded-xl bg-primary px-3 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-base font-bold text-white shadow-lg shadow-primary/25 hover:bg-primary/90 hover:-translate-y-0.5 transition-all"
                 >
                   Request Consultation
                 </Link>
                 <Link
                   to="/training"
-                  className="rounded-xl border border-charcoal/10 dark:border-slate-600 bg-white/80 dark:bg-slate-800/80 px-7 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-bold text-charcoal dark:text-white hover:bg-charcoal/5 dark:hover:bg-slate-700 hover:-translate-y-0.5 transition-all backdrop-blur"
+                  className="flex-1 lg:flex-none text-center rounded-xl border border-charcoal/10 dark:border-slate-600 bg-white/80 dark:bg-slate-800/80 px-3 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-base font-bold text-charcoal dark:text-white hover:bg-charcoal/5 dark:hover:bg-slate-700 hover:-translate-y-0.5 transition-all backdrop-blur"
                 >
                   Explore Training
                 </Link>
