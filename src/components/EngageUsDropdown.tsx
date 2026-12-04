@@ -96,11 +96,11 @@ export function EngageUsDropdown({ variant = 'desktop', onClose }: { variant?: '
   }
 
   return (
-    <div className="relative hidden lg:block" ref={ref}>
+    <div className="relative hidden md:block" ref={ref}>
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex items-center gap-1.5 px-6 py-2.5 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90 transition-all"
+        className="inline-flex items-center gap-1.5 px-4 lg:px-5 py-2.5 bg-primary text-white text-sm font-bold rounded-xl shadow-md shadow-primary/20 hover:bg-primary/90 hover:-translate-y-0.5 transition-all"
         aria-expanded={open}
         aria-haspopup="true"
       >

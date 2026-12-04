@@ -151,18 +151,21 @@ export function ChatWidget() {
   return (
     <>
       {/* Floating action stack */}
-      <div className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex flex-col-reverse items-end gap-3">
+      <div className="fixed bottom-5 right-4 sm:bottom-7 sm:right-7 z-40 flex flex-col-reverse items-end gap-3.5">
         <button
           type="button"
           onClick={() => (isOpen ? closeChat() : openChat())}
-          className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/30 ring-4 ring-white/80 dark:ring-slate-900/80 hover:bg-primary/90 hover:scale-105 active:scale-95 transition-all"
+          className="group relative flex size-14 items-center justify-center rounded-full bg-primary text-white shadow-[0_12px_30px_-8px_rgba(185,28,28,0.55)] ring-[3px] ring-white dark:ring-slate-900 hover:bg-primary/90 hover:scale-105 active:scale-95 transition-all"
           aria-label={isOpen ? 'Close chat' : 'Open live chat'}
         >
-          <span className="material-symbols-outlined text-[26px] leading-none">
+          {!isOpen && (
+            <span className="absolute inset-0 rounded-full bg-primary/40 animate-pulse-ring pointer-events-none" aria-hidden />
+          )}
+          <span className="material-symbols-outlined text-[26px] leading-none relative z-10">
             {isOpen ? 'close' : 'chat'}
           </span>
           {unreadCount > 0 && !isOpen && (
-            <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-charcoal text-white text-[10px] font-bold shadow-md ring-2 ring-white dark:ring-slate-900">
+            <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-charcoal text-white text-[10px] font-bold shadow-md ring-2 ring-white dark:ring-slate-900 z-10">
               {unreadCount > 99 ? '99+' : unreadCount}
             </span>
           )}
@@ -178,10 +181,15 @@ export function ChatWidget() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noreferrer"
-            className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-[#25D366]/25 ring-4 ring-white/80 dark:ring-slate-900/80 hover:bg-[#20bd5a] hover:scale-105 active:scale-95 transition-all"
+            className="group relative flex size-[3.25rem] items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_12px_28px_-8px_rgba(37,211,102,0.5)] ring-[3px] ring-white dark:ring-slate-900 hover:bg-[#1ebe57] hover:scale-105 active:scale-95 transition-all"
             aria-label="Chat on WhatsApp"
           >
-            <WhatsAppIcon className="h-[22px] w-[22px]" />
+            <span
+              className="absolute inset-0 rounded-full bg-[#25D366]/45 animate-pulse-ring pointer-events-none"
+              style={{ animationDelay: '0.7s' }}
+              aria-hidden
+            />
+            <WhatsAppIcon className="h-6 w-6 relative z-10" />
             <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-lg bg-charcoal text-white text-xs font-semibold px-2.5 py-1.5 opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shadow-md hidden sm:block">
               WhatsApp
             </span>

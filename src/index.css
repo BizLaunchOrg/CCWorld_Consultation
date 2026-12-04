@@ -46,6 +46,17 @@
   }
 }
 
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes infinite-scroll {
   0% {
     transform: translateX(0);
@@ -55,8 +66,81 @@
   }
 }
 
+@keyframes float-orb {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(3%, -4%) scale(1.05);
+  }
+  66% {
+    transform: translate(-2%, 3%) scale(0.96);
+  }
+}
+
+@keyframes float-orb-alt {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-4%, 5%) scale(1.08);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes soft-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
 .animate-infinite-scroll {
-  animation: infinite-scroll 25s linear infinite;
+  animation: infinite-scroll 28s linear infinite;
+  width: max-content;
+}
+
+.animate-infinite-scroll:hover {
+  animation-play-state: paused;
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s ease-out both;
+}
+
+.animate-float-orb {
+  animation: float-orb 14s ease-in-out infinite;
+}
+
+.animate-float-orb-alt {
+  animation: float-orb-alt 18s ease-in-out infinite;
+}
+
+.animate-soft-glow {
+  animation: soft-glow 5s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .ticker-scroll {
@@ -67,12 +151,16 @@
   flex-shrink: 0;
 }
 
-.ticker-scroll {
-  display: flex;
-  animation: marquee 40s linear infinite;
-}
-.ticker-scroll span {
-  flex-shrink: 0;
+@media (prefers-reduced-motion: reduce) {
+  .animate-infinite-scroll,
+  .animate-fade-up,
+  .animate-float-orb,
+  .animate-float-orb-alt,
+  .animate-soft-glow,
+  .animate-pulse-ring,
+  .ticker-scroll {
+    animation: none !important;
+  }
 }
 
 @layer base {
