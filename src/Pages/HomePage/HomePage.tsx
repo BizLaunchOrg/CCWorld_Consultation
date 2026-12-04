@@ -121,30 +121,36 @@ export function HomePage() {
       </div>
 
       {/* Our Clients */}
-      <section className="px-6 py-14 sm:py-20 bg-white dark:bg-slate-800/40 border-b border-charcoal/5 dark:border-slate-700">
+      <section className="px-6 py-16 sm:py-20 bg-white dark:bg-slate-800/40 border-b border-charcoal/5 dark:border-slate-700">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col items-center text-center gap-3 mb-10 sm:mb-14">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary">Trusted by</p>
             <h2 className="text-3xl font-bold text-charcoal dark:text-white md:text-4xl tracking-tight">Our Clients</h2>
             <div className="h-1 w-16 bg-primary rounded-full" />
           </div>
-          <div className="flex flex-row flex-wrap items-center justify-center gap-x-8 gap-y-8 sm:gap-x-12 md:gap-x-0 max-w-4xl mx-auto">
-            <div className="flex-1 min-w-[140px] flex flex-col items-center gap-1.5 sm:gap-2 px-4 md:px-8">
-              <p className="text-lg sm:text-2xl md:text-3xl font-black tracking-tight text-charcoal dark:text-white text-center leading-snug">
+          <div className="flex flex-col sm:grid sm:grid-cols-3 gap-0 sm:gap-6 max-w-5xl mx-auto divide-y sm:divide-y-0 divide-charcoal/10 dark:divide-slate-600">
+            <div className="flex flex-col items-center gap-2.5 px-4 py-7 sm:py-4 sm:border-0">
+              <p className="text-2xl sm:text-2xl md:text-[1.75rem] lg:text-3xl font-black tracking-tight text-charcoal dark:text-white text-center leading-snug">
                 Onepurze Payment
               </p>
-              <p className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-[0.22em] text-primary/80">
-                WALLEX Payment
+              <p className="text-sm font-medium text-charcoal/55 dark:text-slate-400 text-center leading-relaxed max-w-[260px]">
+                Card Payment and cross border payment
               </p>
             </div>
-            <div className="hidden md:block w-px h-20 bg-charcoal/15 dark:bg-slate-600 shrink-0" aria-hidden />
-            <div className="w-px h-10 sm:h-12 bg-charcoal/15 dark:bg-slate-600 shrink-0 md:hidden" aria-hidden />
-            <div className="flex-1 min-w-[140px] flex flex-col items-center gap-1.5 sm:gap-2 px-4 md:px-8">
-              <p className="text-lg sm:text-2xl md:text-3xl font-black tracking-tight text-charcoal dark:text-white text-center leading-snug">
+            <div className="flex flex-col items-center gap-2.5 px-4 py-7 sm:py-4 sm:border-x sm:border-charcoal/10 dark:sm:border-slate-600">
+              <p className="text-2xl sm:text-2xl md:text-[1.75rem] lg:text-3xl font-black tracking-tight text-charcoal dark:text-white text-center leading-snug">
+                WALLEX Payment
+              </p>
+              <p className="text-sm font-medium text-charcoal/55 dark:text-slate-400 text-center leading-relaxed max-w-[260px]">
+                Bitcoin, crypto, cross border Payment
+              </p>
+            </div>
+            <div className="flex flex-col items-center gap-2.5 px-4 py-7 sm:py-4">
+              <p className="text-2xl sm:text-2xl md:text-[1.75rem] lg:text-3xl font-black tracking-tight text-charcoal dark:text-white text-center leading-snug">
                 Lawpavilion
               </p>
-              <p className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-[0.22em] text-primary/80">
-                Business Solutions
+              <p className="text-sm font-medium text-charcoal/55 dark:text-slate-400 text-center leading-relaxed max-w-[260px]">
+                Business solutions
               </p>
             </div>
           </div>
